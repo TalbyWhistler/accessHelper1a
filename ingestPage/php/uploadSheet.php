@@ -52,7 +52,7 @@
             $uploadOk = 0;
         }
 
-    $headerMessage="Location: ..//index.php?success=".$uploadOk;
+    $headerMessage="Location: ../index.php?success=".$uploadOk;
     header($headerMessage);    
     //header("Location: ..//index.php?success=1");
 
