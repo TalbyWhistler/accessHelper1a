@@ -11,6 +11,19 @@ $DBpassword = "watersWeb";
 //$dbName = "unchartedWatersb";
 $DBName = "accessHelper1a";
 
+//username = doadmin
+//password = AVNS_WwsD_QdncGwpF8pHkut hide
+//host = db-mysql-tor1-92147-do-user-47435575-0.j.db.ondigitalocean.com
+//port = 25060
+//database = defaultdb
+//sslmode = REQUIRED
+
+
+$DBusername='doadmin';
+$DBpassword='AVNS_WwsD_QdncGwpF8pHkut';
+$DBName='defaultdb';
+$DBservername='db-mysql-tor1-92147-do-user-47435575-0.j.db.ondigitalocean.com';
+
 
 $conn = new mysqli($DBservername,$DBusername,$DBpassword,$DBName);
 $returnValue=false;
