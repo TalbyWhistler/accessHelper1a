@@ -23,9 +23,9 @@ $DBusername='doadmin';
 $DBpassword='AVNS_WwsD_QdncGwpF8pHkut';
 $DBName='defaultdb';
 $DBservername='db-mysql-tor1-92147-do-user-47435575-0.j.db.ondigitalocean.com';
+$DBport='8080';
 
-
-$conn = new mysqli($DBservername,$DBusername,$DBpassword,$DBName);
+$conn = new mysqli($DBservername,$DBusername,$DBpassword,$DBName,$DBport);
 $returnValue=false;
 if ($conn->connect_error)
     {
