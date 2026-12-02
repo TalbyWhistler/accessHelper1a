@@ -1,6 +1,6 @@
 <?php 
     //echo 'UPLOAD SHEET!@';
-    include_once 'operations.php';
+    include 'operations.php';
    
     $target_dir = "upload\\";
     $target_file = $target_dir . basename($_FILES["fileToUpload"]["name"]);
@@ -11,6 +11,12 @@
     if (in_array($fileType,$allowedTypes))
         {
             echo '</br> This is an allowed file type';
+         //   echo 
+         //   "
+         //       <script>
+         //           window.location.href='../index.php';
+         //       </script>
+         //   ";
             
         }
         else 
