@@ -21,7 +21,8 @@ $DBName = "accessHelper1a";
 
 $DBusername='doadmin';
 $DBpassword='AVNS_WwsD_QdncGwpF8pHkut';
-$DBName='defaultdb';
+//$DBName='defaultdb';
+$DBName='accessHelper1a';
 $DBservername='db-mysql-tor1-92147-do-user-47435575-0.j.db.ondigitalocean.com';
 //$DBport='8080';
 $DBport='25060';
