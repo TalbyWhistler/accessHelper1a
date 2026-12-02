@@ -141,7 +141,7 @@ function attemptLogin($email,$password)
             $cookieValues=['email'=>$email,'token'=>$testToken,'orgId'=>$orgIdent];
             $jsonValues=json_encode($cookieValues);
             setcookie($COOKIE_NAME,$jsonValues, [
-             'path' => '/oyster-app-i86ol.ondigitalocean.app/',
+             'path' => '/',
              'samesite' => 'Lax',
             ]);
 
@@ -275,7 +275,7 @@ function logout()
 
     $cookieName = "accessHelper";
                     setcookie($cookieName, "", [
-                    'path' => '/oyster-app-i86ol.ondigitalocean.app/',
+                    'path' => '/',
                     'samesite' => 'Lax',
                 ]);
     $value=checkIfLoggedInB();
