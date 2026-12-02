@@ -143,6 +143,7 @@ function checkForLogin()
 
 function loginPageInit()
 {
+    console.log("Login page init");
     checkForLogin();
     attachStyleSheet();
    // checkRank();
