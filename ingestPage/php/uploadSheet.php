@@ -11,6 +11,8 @@
     if (in_array($fileType,$allowedTypes))
         {
             echo '</br> This is an allowed file type';
+             $headerMessage="Location: ..//index.php?success=".$uploadOk;
+    header($headerMessage);    
          //   echo 
          //   "
          //       <script>
