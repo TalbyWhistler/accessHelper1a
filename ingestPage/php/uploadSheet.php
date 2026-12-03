@@ -54,9 +54,9 @@
             $uploadOk = 0;
         }
 ///TURN BACK ON!
- //   $headerMessage="Location: ../index.php?success=".$uploadOk;
-  //  header($headerMessage);    
-    //header("Location: ..//index.php?success=1");
+     $headerMessage="Location: ../index.php?success=".$uploadOk;
+     header($headerMessage);    
+  //   header("Location: ..//index.php?success=1");
 
 
 
