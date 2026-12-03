@@ -23,7 +23,7 @@
                     }
             }
 
-        $stmt=$conn->prepare("select userEmail from userTable where userEmail=?");
+        $stmt=$conn->prepare("select userEmail from usertable where userEmail=?");
         $stmt->bind_param("s",$email);
 
         if($stmt->execute())
@@ -56,7 +56,7 @@
         $tempUserTitle="principleUser";
         $tempUserTeam=$orgname;
 
-        $stmt=$conn->prepare("insert into userTable(orgId,userEmail,userTitle,userTeam,password) values(?,?,?,?,?)");
+        $stmt=$conn->prepare("insert into usertable(orgId,userEmail,userTitle,userTeam,password) values(?,?,?,?,?)");
         $stmt->bind_param("issss",$tempOrgId,$email,$tempUserTitle,$tempUserTeam,$password);
 
         if($stmt->execute())
