@@ -136,7 +136,7 @@ function uploadCancel()
 function printFileInfo(fileInfo)
 {
     console.log("Print file info");
-    //console.log(fileInfo);
+    console.log(fileInfo);
  //   return ;
     //let inputDataLinesArray=fileInfo.split("\n");
     let inputDataLinesArray=fileInfo.split(/\r?\n/);
