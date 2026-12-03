@@ -2,7 +2,7 @@
     //echo 'UPLOAD SHEET!@';
     include 'operations.php';
    
-    $target_dir = "upload/";
+    $target_dir = "upload\\";
     $target_file = $target_dir . basename($_FILES["fileToUpload"]["name"]);
     $target_file_tmp = $_FILES["fileToUpload"]["tmp_name"];
     $uploadOk = 1;
@@ -28,6 +28,7 @@
 
     if($uploadOk)
        {
+        echo '<p>Made it into the second stanza</p>';
         clearUploadDirectory();
         chdir('..');
         echo "<br/> Upload is reading ok";
