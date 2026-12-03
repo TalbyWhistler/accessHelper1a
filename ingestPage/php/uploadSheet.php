@@ -2,7 +2,8 @@
     //echo 'UPLOAD SHEET!@';
     include 'operations.php';
    
-    $target_dir = "upload\\";
+   // $target_dir = "upload\\";
+    $target_dir = "upload/";
     $target_file = $target_dir . basename($_FILES["fileToUpload"]["name"]);
     $target_file_tmp = $_FILES["fileToUpload"]["tmp_name"];
     $uploadOk = 1;
