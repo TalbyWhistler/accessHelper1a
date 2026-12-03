@@ -30,7 +30,7 @@
     if($uploadOk)
        {
       //  echo '<p>Made it into the second stanza</p>';
-       // echo clearUploadDirectory();
+        clearUploadDirectory();
         chdir('..');
         echo "<br/> Upload is reading ok";
         echo "<br />" . getcwd() . '\\' . $target_file;
