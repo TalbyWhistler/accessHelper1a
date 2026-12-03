@@ -28,7 +28,7 @@
 
     if($uploadOk)
        {
-        clearUploadDirectory();
+      //  clearUploadDirectory();
         chdir('..');
         echo "<br/> Upload is reading ok";
         echo "<br />" . getcwd() . '\\' . $target_file;
