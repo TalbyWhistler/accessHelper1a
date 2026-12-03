@@ -10,7 +10,8 @@
     {
         $current_dir = getcwd();
         
-        $dir_info = scandir($current_dir.'\..\upload');
+        //$dir_info = scandir($current_dir.'\..\upload');
+        $dir_info = scandir($current_dir.'/../upload');
         $filename = $dir_info[2];
         $filepath=$current_dir.'\..\upload\\';
 
