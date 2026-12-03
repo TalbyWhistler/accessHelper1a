@@ -137,8 +137,9 @@ function printFileInfo(fileInfo)
 {
     console.log("Print file info");
     console.log(fileInfo);
-    return ;
-    let inputDataLinesArray=fileInfo.split("\n");
+ //   return ;
+    //let inputDataLinesArray=fileInfo.split("\n");
+    let inputDataLinesArray=fileInfo.split(/\r?\n/);
     //let inputDataArray=fileInfo.split(',');
     
     let outputOpener=
