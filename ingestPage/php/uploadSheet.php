@@ -53,9 +53,9 @@
             echo "<br/>Upload is reading not ok.";
             $uploadOk = 0;
         }
-
-    $headerMessage="Location: ../index.php?success=".$uploadOk;
-    header($headerMessage);    
+///TURN BACK ON!
+ //   $headerMessage="Location: ../index.php?success=".$uploadOk;
+  //  header($headerMessage);    
     //header("Location: ..//index.php?success=1");
 
 
