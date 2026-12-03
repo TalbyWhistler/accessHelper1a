@@ -101,7 +101,8 @@
     function clearUploadDirectory()
     {
         $current_dir = getcwd();
-        $upload_dir = $current_dir.'\..\upload\\';
+       // $upload_dir = $current_dir.'\..\upload\\';
+       $upload_dir = $current_dir.'/../upload';
         $returnMessage = '';
         $dir_info = scandir($upload_dir);
         
