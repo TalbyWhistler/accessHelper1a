@@ -11,10 +11,11 @@
         $current_dir = getcwd();
         
         //$dir_info = scandir($current_dir.'\..\upload');
-        $dir_info = scandir($current_dir.'/../upload');
+       // $dir_info = scandir($current_dir.'/../upload');
+       $dir_info = scandir('workspace/ingestPage/upload');
         $filename = $dir_info[2];
-        $filepath=$current_dir.'\..\upload\\';
-
+      //  $filepath=$current_dir.'\..\upload\\';
+        $filepath='workspace/ingestPage/upload';
         
         $size=filesize($filepath.$filename);
        // $filedata=fread($filepath.$filename,$size);
