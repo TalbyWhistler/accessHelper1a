@@ -15,9 +15,9 @@
         function handleSubmit()
         {
             let value=document.getElementById("requestIn").value;
-            let link0=`<a href="http://localhost/accessHelper2a/listener/listen.php?requestId=${value}&response=approve">Approve</a>`;
-            let link1=`<a href="http://localhost/accessHelper2a/listener/listen.php?requestId=${value}&response=reject">Reject</a>`;
-            let link2=`<a href="http://localhost/accessHelper2a/listener/listen.php?requestId=${value}&response=needinfo">Need More Information</a>`;
+            let link0=`<a href="https://oyster-app-i86ol.ondigitalocean.app/listener/listen.php?requestId=${value}&response=approve">Approve</a>`;
+            let link1=`<a href="https://oyster-app-i86ol.ondigitalocean.app/listener/listen.php?requestId=${value}&response=reject">Reject</a>`;
+            let link2=`<a href="https://oyster-app-i86ol.ondigitalocean.app/listener/listen.php?requestId=${value}&response=needinfo">Need More Information</a>`;
             let output=link0+link1+link2;
             document.getElementById("outputArea0").innerHTML=output;
             /*
