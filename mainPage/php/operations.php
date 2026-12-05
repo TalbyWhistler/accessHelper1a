@@ -158,6 +158,7 @@ function purgeNeedInfo()
             }
 }
 
+// potentially a function to JUST generate the full hypertext of an email much like the testRequestMessage in the function below 
 
 function createRequest($requester,$resource)
 {
@@ -224,14 +225,31 @@ function createRequest($requester,$resource)
     $rem=$requesterInfoArray[0]["email"];
     $reTe=$requesterInfoArray[0]["team"];
     $status='pending';
-    $testRequestMessage =
-    "
-        To $fn $ln,
-        This is a request for $rfn $rln, $rt to get access to the $re resource.
-    ";
+    if($rfn)
+        {
+            $testRequestMessage =
+            "
+                To $fn $ln,
+                This is a request for $rfn $rln, $rt from $reTe to get access to the $re resource.
+                Please indicate your approval by clicking on the appropriate link below
+            ";
+        }
+    else 
+        {
+            $testRequestMessage =
+            "
+                To $fn $ln,
+                This is a request for $requester to get access to the $resource resource.
+                Please indicate your approval by clicking on the appropriate link below
+            ";
+            $rem=$requester;
+            $re=$resource;
+        }
+    
     // translate the above into a database/database entry
     // fetch $org_id;
   //  $stmt=$conn->prepare("insert into request2(requesterId,requesterTitle,requesterTeam,resourceId,requestStatus) values(?,?,?,?,?)");
+    
     // $stmt->bind_param("sssss",$rem,$rt,$reTe,$re,$status);
     $org_id=fetchOrgNumber();
     $stmt=$conn->prepare("insert into request2(requesterId,requesterTitle,requesterTeam,resourceId,requestStatus,orgId) values(?,?,?,?,?,?)");
@@ -239,6 +257,11 @@ function createRequest($requester,$resource)
     if($stmt->execute())
         {
             $returnMessage="Record updated";
+            ////////
+            $reqId=fetchRequestNumber($rem,$re);
+            $approverEmail=fetchApproverEmail($re);
+            storeRequest($reqId,$approverEmail,$testRequestMessage);
+
         }
         else 
             {
@@ -249,7 +272,80 @@ function createRequest($requester,$resource)
     return $returnMessage;
 }
 
+function returnListenerLinks($requestNumber)
+{
+    $HOST = 'http://localhost/accessHelper2a/listener/listen.php';
+    $approveParams='?requestId='.$requestNumber.'&response=approve';
+    $rejectParams='?requestId='.$requestNumber.'&response=reject';
+    $needInfoParams='?requestId='.$requestNumber.'&response=needinfo';
+    $fullOutput=
+    "
+     <a href='$HOST$approveParams'>Approve</a>
+     <a href='$HOST$rejectParams'>Reject</a>
+     <a href='$HOST$needInfoParams'>Need More Information</a>
+    ";
+    return $fullOutput;
+}
 
+function storeRequest($requestId,$approverId,$requestText)
+{
+    // might want to trigger the emailer from here and delete them from requests as we go
+    include 'connect.php';
+    $orgId=fetchOrgNumber();
+    $extraLinks=returnListenerLinks($requestId);
+    $requestText=$requestText.$extraLinks;
+   // $requestText=$requestText+returnListenerLinks($requestId);
+    $stmt=$conn->prepare("insert into requests(requestId,approverEmail,requestText,orgId) values(?,?,?,?)");
+    $stmt->bind_param("issi",$requestId,$approverId,$requestText,$orgId);
+    if($stmt->execute())
+        {
+            return true;
+        }
+        else 
+            {
+                return false;
+            }
+
+}
+
+
+function fetchApproverEmail($resourceId)
+{
+    include 'connect.php';
+    $orgId=fetchOrgNumber();
+    $stmt=$conn->prepare("select approverEmail from resource2 where orgId=? and resourceName=?");
+    $stmt->bind_param("is",$orgId,$resourceId);
+    $stmt->execute();
+    $results=$stmt->get_result();
+    while($row=$results->fetch_assoc())
+        {
+            $value=$row["approverEmail"];
+            return $value;
+        }
+    return $false;
+}
+
+function fetchRequestNumber($requesterEmail,$resourceId)
+{
+    include 'connect.php';
+    $orgId=fetchOrgNumber();
+    $stmt=$conn->prepare("select requestId from request2 where requesterId=? and resourceId=? and orgId=? order by orgId desc");
+    $stmt->bind_param("ssi",$requesterEmail,$resourceId,$orgId);
+    $stmt->execute();
+    $results=$stmt->get_result();
+    while($row=$results->fetch_assoc())
+        {
+            $value=$row["requestId"];
+        }
+    if($value)
+        {
+            return $value;
+        }
+    else 
+        {
+            return false;
+        }
+}
 
 function fetchPendingRequests()
 {
