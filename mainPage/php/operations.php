@@ -274,7 +274,8 @@ function createRequest($requester,$resource)
 
 function returnListenerLinks($requestNumber)
 {
-    $HOST = 'http://localhost/accessHelper2a/listener/listen.php';
+  //  $HOST = 'http://localhost/accessHelper2a/listener/listen.php';
+    $HOST = 'https://oyster-app-i86ol.ondigitalocean.app/listener/listen.php';
     $approveParams='?requestId='.$requestNumber.'&response=approve';
     $rejectParams='?requestId='.$requestNumber.'&response=reject';
     $needInfoParams='?requestId='.$requestNumber.'&response=needinfo';
